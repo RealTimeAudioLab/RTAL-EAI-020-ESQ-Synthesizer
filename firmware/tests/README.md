@@ -1,0 +1,5 @@
+# RTAL ESQ — host regression
+
+The full regression from the hardware-tested V0.9C FIX1 base is retained. The final sketch changes visible version identifiers and includes a flash-resident boot splash. The final startup-artwork build was confirmed on hardware on 8 December 2026. These are host/mocked tests, not ESP32 builds. Run `bash tests/run_final.sh` from the firmware directory. The wrapper prepares the temporary layout required by the retained regression scripts. Set `RTAL_TEST_RLB` to your own compatible ORIGINAL.RLB, `RTAL_TEST_ROM` to the four private ROM banks concatenated in 2202, 2203, 2204, 2205 order, and `RTAL_TEST_RSL` to the supplied RTAL.RSL. Without private fixtures the full library regression is skipped by the runner. `RTAL_TEST_USB_MODES=0` or `1` selects one mode. Use C99 and C++11 GCC-compatible toolchains. Historical test filenames and code identifiers are intentionally preserved.
+
+The measured hardware baseline is summarised in the DSP architecture document. V1.0.0 FINAL with startup artwork was confirmed on hardware on 8 December 2026.
