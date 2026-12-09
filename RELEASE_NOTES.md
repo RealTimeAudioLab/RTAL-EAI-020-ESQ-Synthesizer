@@ -6,9 +6,21 @@ The firmware is based on V0.9C FIX1 tested on hardware on 8 December 2026. V1.0.
 
 Die Firmware basiert auf der am 08.12.2026 auf Hardware geprüften V0.9C FIX1. V1.0.0 aktualisiert die Versionskennungen und integriert das ausgewählte Startmotiv; DSP-, Speicher- und MIDI-Algorithmen bleiben unverändert. RTAL bestätigte die Final-Fassung mit Startbild am 08.12.2026 auf Hardware. Die USB-Namensdeskriptoren und die CDC-Diagnose sind auf FIX1 bestätigt; Windows-Anzeige, bidirektionales USB-MIDI, physischer SysEx-Rundlauf und ein vollständiger stummer Live-Audit sind noch nicht separat belegt. Keine Garantie für beliebige Lastzustände.
 
+## Downloads
+
+- [Firmware source ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip)
+- [SD-card ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip)
+- [Official release](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/tag/V1.0.0)
+- [Firmware instructions](firmware/README.md) · [SD guide](sdcard_content/README.md) · [Validation](docs/validation/README.md)
+
 ## Highlights
 
-## 07 | Development and validation
+- Eight voices, three oscillators per voice, extensive modulation and wavetable morphing.
+- Parallel stereo effects, arpeggiator, four performance modes and SD sound management.
+- DIN/USB MIDI Device, MIDI Learn and nine controller pages.
+- Hardware-confirmed startup artwork; 128 in-house sound programs in the separate SD package.
+
+## Development and validation
 
 The final source reflects incremental development and measurement rather than a single port. Functional changes, regression testing and hardware testing were separated.
 

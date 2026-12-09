@@ -2,6 +2,8 @@
 
 **V1.0.0 FINAL · GPL-3.0-only**
 
+[![Release](https://img.shields.io/badge/Release-V1.0.0_FINAL-blue)](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/tag/V1.0.0) [![License](https://img.shields.io/badge/License-GPL--3.0-green)](LICENSE) ![Platform](https://img.shields.io/badge/Platform-ESP32--S3-orange) ![Polyphony](https://img.shields.io/badge/Polyphony-8_voices-blueviolet) ![Audio](https://img.shields.io/badge/Audio-44.1_kHz-blue) ![MIDI](https://img.shields.io/badge/MIDI-DIN_%2F_USB-orange) ![Startup](https://img.shields.io/badge/Startup-Hardware_confirmed-success)
+
 [English](README.md) · [Deutsch](README_DE.md)
 
 Eigenständiger achtstimmiger digitaler Synthesizer mit Touch-Bedienung, umfangreicher Modulation, Wavetable-Morphing, Stereo-SEND-Effekten und einer ausgebauten SD-Klangverwaltung.
@@ -11,22 +13,60 @@ Eigenständiger achtstimmiger digitaler Synthesizer mit Touch-Bedienung, umfangr
 *Abb. 34 — ESQ – Gehäusevisualisierung mit Startbild.*
 
 
+## Downloads — V1.0.0 FINAL
+
+| Datei | Inhalt |
+| --- | --- |
+| [**RTAL_ESQ_V1_0_0_FINAL.zip**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip) | Vollständiger Arduino-Quellcode mit hardwarebestätigtem Startbild; kein Flash-Binary. |
+| [**RTAL_ESQ_SD_CARD_V1_0_0.zip**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) | SD-Struktur, 128 eigene ESQ-Programme, optionale Beispiele und Anleitungen. |
+
+[**Offizielles Release und Release Notes**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/tag/V1.0.0)
+
+> [!IMPORTANT]
+> Private ROM-Dateien sind nicht enthalten. Gültiges ROM B ist für die erweiterten Library-Funktionen und dynamisches Wavetable-Morphing erforderlich (SINGLE). Die private Bibliothek `ORIGINAL.RLB` ist separat und nur für ORIGINAL erforderlich. Siehe [SD-Karten-Anleitung](sdcard_content/README_DE.md) vor der Installation.
+
+## Highlights und RealTimeAudioLab-Entwicklung
+
+| Bereich | ESQ |
+| --- | --- |
+| Synthese | 8 Stimmen, 3 Oszillatoren pro Stimme, 4 Hüllkurven und 3 LFOs |
+| Klanggestaltung | USER-Wellen, Wavetable-Morphing, resonantes Filter, DCA/PAN |
+| Effekte | Chorus, Flanger, Phaser, Delay, FDN und Shimmer; parallele Stereo-Sends |
+| Performance | SINGLE, SPLIT, LAYER, MULTI; Arpeggiator und Clock-Sync |
+| MIDI | DIN und USB Device, MIDI Learn, 9 CC-Pages, 185 Parameterziele |
+| Klangverwaltung | 128 eigene Programme, Suche, Favoriten, UNIQUE und USER-Speicher |
+| Plattform | Dual-Core ESP32-S3, 480 × 272 Touch, PSRAM, I²S mit 44,1 kHz |
+
+Unsere Entwicklungsarbeit umfasst die Plattformintegration, Echtzeitarchitektur, Touch-GUI, Effekte, Performance-Verwaltung, MIDI-Erweiterungen, Speicheroptimierung und Klangbibliothek. Die [DSP-Dokumentation](docs/DSP_Architecture_DE.md) beschreibt Architektur und Messungen. Der Referenzbenchmark V0.9C FIX1 erreichte 32/32 Fälle ohne gemeldete Deadline-Verletzung; maximal 5.420 µs bei 5.804 µs Blockbudget. Die Startbildfassung wurde am 08.12.2026 auf Hardware bestätigt, ohne neue separate Benchmarkmessung.
+
 ## Dank und Herkunft
 
 Ein besonderer Dank gilt **Joakim Eriksson**. Ohne seine veröffentlichte Synthese-Engine und die sorgfältige Modellierung von Oszillatoren, Modulation und Filter wäre ESQ in dieser Form nicht möglich gewesen. Seine Arbeit bildet die Grundlage; RealTimeAudioLab verantwortet die Plattformintegration, Bedienung und Erweiterungen. [Quellprojekt](https://github.com/joakimeriksson/fm1-esq).
 
-## Dokumentation und Downloads
+## Dokumentation
 
-| Dokument | PDF | DOCX |
+| Dokument | PDF | Markdown |
 | --- | --- | --- |
-| Handbuch | [PDF](docs/RTAL_ESQ_Manual_DE_V1_0_0.pdf) | [DOCX](docs/RTAL_ESQ_Manual_DE_V1_0_0.docx) |
-| DSP | [PDF](docs/RTAL_ESQ_DSP_Architecture_DE_V1_0_0.pdf) | [DOCX](docs/RTAL_ESQ_DSP_Architecture_DE_V1_0_0.docx) |
+| Benutzerhandbuch DE | [PDF](docs/RTAL_ESQ_Manual_DE_V1_0_0.pdf) | [Markdown](docs/User_Guide_DE.md) |
+| DSP DE | [PDF](docs/RTAL_ESQ_DSP_Architecture_DE_V1_0_0.pdf) | [Markdown](docs/DSP_Architecture_DE.md) |
+| Benutzerhandbuch EN | [PDF](docs/RTAL_ESQ_Manual_EN_V1_0_0.pdf) | [Markdown](docs/User_Guide_EN.md) |
+| DSP EN | [PDF](docs/RTAL_ESQ_DSP_Architecture_EN_V1_0_0.pdf) | [Markdown](docs/DSP_Architecture_EN.md) |
 
-[MIDI XLSX](docs/midi/RTAL_ESQ_MIDI_V1_0_0.xlsx) · [MIDI PDF](docs/midi/RTAL_ESQ_MIDI_V1_0_0.pdf) · [Firmware](firmware/README_DE.md) · [SD](sdcard_content/README_DE.md) · [Schematic](schematic/README_DE.md) · [Release notes](RELEASE_NOTES.md) · [Validation](docs/validation/README.md)
+[MIDI XLSX](docs/midi/RTAL_ESQ_MIDI_V1_0_0.xlsx) · [MIDI PDF](docs/midi/RTAL_ESQ_MIDI_V1_0_0.pdf) · [MIDI CSV](docs/midi/MIDI_IMPLEMENTATION_CHART.csv) · [Firmware](firmware/README_DE.md) · [SD](sdcard_content/README_DE.md) · [Hardware](schematic/README.md#deutsch) · [Release Notes](RELEASE_NOTES.md) · [Validation](docs/validation/README.md)
 
-[Firmware ZIP](release_assets/RTAL_ESQ_V1_0_0_FINAL.zip) · [SD ZIP](release_assets/RTAL_ESQ_SD_CARD_V1_0_0.zip)
+## Inhaltsverzeichnis
 
-
+- [01 | Überblick und Einstieg](#01--überblick-und-einstieg)
+- [02 | Plattform, Installation und Update](#02--plattform-installation-und-update)
+- [03 | Anschlüsse und Sicherheit](#03--anschlüsse-und-sicherheit)
+- [04 | Navigation und Klanggestaltung](#04--navigation-und-klanggestaltung)
+- [05 | Modulation, Wellen und Morphing](#05--modulation-wellen-und-morphing)
+- [06 | Stereo-Effekte und Pegelstruktur](#06--stereo-effekte-und-pegelstruktur)
+- [07 | Arpeggiator, Clock und Performances](#07--arpeggiator-clock-und-performances)
+- [08 | Presets, Bibliotheken und Backup](#08--presets-bibliotheken-und-backup)
+- [09 | MIDI-Steuerung und SysEx](#09--midi-steuerung-und-sysex)
+- [10 | Fehlerdiagnose und Release-Betrieb](#10--fehlerdiagnose-und-release-betrieb)
+- [11 | Entwicklung und Validierung](#11--entwicklung-und-validierung)
 
 ## 01 | Überblick und Einstieg
 
@@ -78,7 +118,7 @@ USB Mode = USB-OTG (TinyUSB). USB CDC On Boot, MSC On Boot und DFU On Boot jewei
 
 ### SD-Karte
 
-Den Ordner RTAL_ESQ aus sdcard_content in die Kartenwurzel kopieren, vorhandene Dateien nicht blind überschreiben. Private ROM-Dateien und ORIGINAL.RLB separat bereitstellen. Eine Bibliotheksdatei muss vollständig validierbar sein; eine unvollständige Kopie wird nicht als fertiger Cache veröffentlicht.
+Das [SD-Karten-ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) entpacken und nur `RTAL_ESQ/` in die Kartenwurzel kopieren; bestehende Dateien erhalten. Rechtmäßig vorhandene ROM-Dateien separat bereitstellen; `ORIGINAL.RLB` ist optional für die ORIGINAL-Bibliothek. Siehe [SD-Karten-Anleitung](sdcard_content/README_DE.md). Eine Bibliotheksdatei muss vollständig validierbar sein; eine unvollständige Kopie wird nicht als fertiger Cache veröffentlicht.
 
 | Einstellung | Wert |
 | --- | --- |
@@ -98,7 +138,7 @@ BCLK, LRCK und DOUT verbinden; gemeinsame Masse und geeignete Versorgung des DAC
 
 ### Display und SD
 
-GPIO5 dient der deterministischen Display-Reset-Sequenz. Der Code setzt einen vorhandenen 10-kΩ-Pull-up nach 3,3 V, 1 µF nach GND und eine optionale 220-Ω-Verbindung zum Resetknoten voraus. Nicht ohne Prüfung der Board-Revision nachrüsten. Schaltpläne werden separat vom Projektinhaber bereitgestellt.
+GPIO5 dient der deterministischen Display-Reset-Sequenz. Der Code setzt einen vorhandenen 10-kΩ-Pull-up nach 3,3 V, 1 µF nach GND und eine optionale 220-Ω-Verbindung zum Resetknoten voraus. Nicht ohne Prüfung der Board-Revision nachrüsten. Siehe [Hardware-Dokumentation](schematic/README.md#deutsch).
 
 ### Definierter Display-Reset
 
@@ -434,4 +474,4 @@ Originalbibliothek, Live-PC, Last Recall; Suchindex, Favoriten, UNIQUE und RTAL 
 Host-Regression prüfte 128 RTAL-Programme in beiden Profilen samplegenau (7.864.320 Stereo-Frames je Profilvergleich und USB-Konfiguration), Library-Records, MIDI-Matrix, A/B-Storage und USB-Mocks. Hardwaretests belegen nur den jeweils ausgeführten Umfang. V1.0.0 übernimmt den bewährten Code mit neuen Versionskennungen und eingebettetem Startmotiv; keine neuen DSP-Funktionen.
 
 
-[LICENSE](LICENSE) · [Legal notices](firmware/legal/README.md)
+[LICENSE](LICENSE) · [Herkunfts- und Rechtshinweise im Firmware-ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip) (`legal/`)

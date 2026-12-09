@@ -40,7 +40,7 @@ ESQ uses the modified JC4827W543 ESP32-S3 board with a 480 × 272 NV3041A QSPI d
 | GPIO41 / GPIO42 | 41 / 42 | Reserved, not used by ESQ FINAL |
 | PCM1808 data input / I²S MCLK | — | Not configured (`I2S_GPIO_UNUSED`) |
 
-Firmware reference: `firmware/RTAL_ESQ_V1_0_0_FINAL/PINS_JC4827W543.h`, `Board.cpp`, `rtal_app.cpp` and `RTAL_ESQ_V1_0_0_FINAL.ino`. Audio: 44.1 kHz, 256 stereo frames, 32-bit I²S (Philips format); block duration ≈ 5.805 ms. Build reference: Arduino IDE 2.3.10, Arduino-ESP32 3.3.11. Native USB MIDI Device and diagnostic CDC share the USB connection. Select USB-OTG (TinyUSB), with CDC On Boot, MSC On Boot and DFU On Boot disabled; the firmware registers CDC and MIDI itself before starting USB. USB MIDI Host and USB audio are not provided. The reference build uses ESP32S3 Dev Module, 240 MHz, 4 MB flash, 8 MB OPI PSRAM and Huge APP.
+Firmware reference (inside the [firmware release ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip)): `RTAL_ESQ_V1_0_0_FINAL/PINS_JC4827W543.h`, `Board.cpp`, `rtal_app.cpp` and `RTAL_ESQ_V1_0_0_FINAL.ino`. Audio: 44.1 kHz, 256 stereo frames, 32-bit I²S (Philips format); block duration ≈ 5.805 ms. Build reference: Arduino IDE 2.3.10, Arduino-ESP32 3.3.11. Native USB MIDI Device and diagnostic CDC share the USB connection. Select USB-OTG (TinyUSB), with CDC On Boot, MSC On Boot and DFU On Boot disabled; the firmware registers CDC and MIDI itself before starting USB. USB MIDI Host and USB audio are not provided. The reference build uses ESP32S3 Dev Module, 240 MHz, 4 MB flash, 8 MB OPI PSRAM and Huge APP.
 
 ### 3. Why the JC board was modified
 
@@ -100,7 +100,7 @@ ESQ nutzt das modifizierte JC4827W543-Modul mit ESP32-S3, NV3041A-QSPI-Display (
 | GPIO41 / GPIO42 | 41 / 42 | Reserviert; von ESQ FINAL nicht verwendet |
 | PCM1808-Dateneingang / I²S-MCLK | — | Nicht konfiguriert (`I2S_GPIO_UNUSED`) |
 
-Quellreferenz: `firmware/RTAL_ESQ_V1_0_0_FINAL/PINS_JC4827W543.h`, `Board.cpp`, `rtal_app.cpp` und `RTAL_ESQ_V1_0_0_FINAL.ino`. Audio: 44,1 kHz, 256 Stereo-Frames, 32-Bit-I²S (Philips-Format); Blockdauer ≈ 5,805 ms. Build-Referenz: Arduino IDE 2.3.10, Arduino-ESP32 3.3.11. Natives USB-MIDI Device und Diagnose-CDC teilen sich den USB-Anschluss. USB-OTG (TinyUSB) wählen; CDC On Boot, MSC On Boot und DFU On Boot deaktivieren. Die Firmware registriert CDC und MIDI selbst vor dem USB-Start. Kein USB-MIDI Host und kein USB-Audio. Referenz-Build: ESP32S3 Dev Module, 240 MHz, 4 MB Flash, 8 MB OPI-PSRAM, Huge APP.
+Quellreferenz (im [Firmware-Release-ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip)): `RTAL_ESQ_V1_0_0_FINAL/PINS_JC4827W543.h`, `Board.cpp`, `rtal_app.cpp` und `RTAL_ESQ_V1_0_0_FINAL.ino`. Audio: 44,1 kHz, 256 Stereo-Frames, 32-Bit-I²S (Philips-Format); Blockdauer ≈ 5,805 ms. Build-Referenz: Arduino IDE 2.3.10, Arduino-ESP32 3.3.11. Natives USB-MIDI Device und Diagnose-CDC teilen sich den USB-Anschluss. USB-OTG (TinyUSB) wählen; CDC On Boot, MSC On Boot und DFU On Boot deaktivieren. Die Firmware registriert CDC und MIDI selbst vor dem USB-Start. Kein USB-MIDI Host und kein USB-Audio. Referenz-Build: ESP32S3 Dev Module, 240 MHz, 4 MB Flash, 8 MB OPI-PSRAM, Huge APP.
 
 ### 3. Warum das JC-Modul modifiziert wurde
 

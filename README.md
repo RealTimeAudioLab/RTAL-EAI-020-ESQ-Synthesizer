@@ -2,6 +2,8 @@
 
 **V1.0.0 FINAL · GPL-3.0-only**
 
+[![Release](https://img.shields.io/badge/Release-V1.0.0_FINAL-blue)](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/tag/V1.0.0) [![License](https://img.shields.io/badge/License-GPL--3.0-green)](LICENSE) ![Platform](https://img.shields.io/badge/Platform-ESP32--S3-orange) ![Polyphony](https://img.shields.io/badge/Polyphony-8_voices-blueviolet) ![Audio](https://img.shields.io/badge/Audio-44.1_kHz-blue) ![MIDI](https://img.shields.io/badge/MIDI-DIN_%2F_USB-orange) ![Startup](https://img.shields.io/badge/Startup-Hardware_confirmed-success)
+
 [English](README.md) · [Deutsch](README_DE.md)
 
 An independent eight-voice digital synthesizer with touch control, extensive modulation, wavetable morphing, stereo send effects and expanded SD sound management.
@@ -11,22 +13,60 @@ An independent eight-voice digital synthesizer with touch control, extensive mod
 *Fig. 34 — ESQ – enclosure visualization with startup artwork.*
 
 
+## Downloads — V1.0.0 FINAL
+
+| File | Contents |
+| --- | --- |
+| [**RTAL_ESQ_V1_0_0_FINAL.zip**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip) | Complete Arduino source with hardware-confirmed startup artwork; not a flash binary. |
+| [**RTAL_ESQ_SD_CARD_V1_0_0.zip**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) | SD layout, 128 in-house ESQ programs, optional examples and instructions. |
+
+[**Official release and release notes**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/tag/V1.0.0)
+
+> [!IMPORTANT]
+> Private ROM files are not included. Valid ROM B is required for extended library functions and dynamic wavetable morphing (SINGLE). The private `ORIGINAL.RLB` library is separate and needed only for ORIGINAL. Read the [SD-card guide](sdcard_content/README.md) before installation.
+
+## Highlights and RealTimeAudioLab engineering
+
+| Area | ESQ |
+| --- | --- |
+| Synthesis | 8 voices, 3 oscillators per voice, 4 envelopes and 3 LFOs |
+| Sound design | USER waves, wavetable morphing, resonant filter, DCA/PAN |
+| Effects | Chorus, flanger, phaser, delay, FDN and shimmer; parallel stereo sends |
+| Performance | SINGLE, SPLIT, LAYER, MULTI; arpeggiator and clock sync |
+| MIDI | DIN and USB Device, MIDI Learn, 9 CC pages, 185 parameter targets |
+| Sound management | 128 in-house programs, search, favorites, UNIQUE and USER storage |
+| Platform | Dual-core ESP32-S3, 480 × 272 touch, PSRAM, 44.1 kHz I²S |
+
+Our engineering work covers platform integration, real-time architecture, touch GUI, effects, performance management, MIDI extensions, memory optimization and sound library development. The [DSP documentation](docs/DSP_Architecture_EN.md) details architecture and measurements. The V0.9C FIX1 reference benchmark completed 32/32 cases with no reported deadline misses; maximum 5,420 µs against a 5,804 µs block budget. The startup-artwork build was confirmed on hardware on 8 December 2026, without a new separate benchmark run.
+
 ## Acknowledgments and origin
 
 Our special thanks go to **Joakim Eriksson**. His published synthesis engine and meticulous oscillator, modulation and filter modelling made this development possible. His work is the foundation; RealTimeAudioLab is responsible for platform integration, interface and extensions. [Source project](https://github.com/joakimeriksson/fm1-esq).
 
-## Documentation and downloads
+## Documentation
 
-| Document | PDF | DOCX |
+| Document | PDF | Markdown |
 | --- | --- | --- |
-| User manual | [PDF](docs/RTAL_ESQ_Manual_EN_V1_0_0.pdf) | [DOCX](docs/RTAL_ESQ_Manual_EN_V1_0_0.docx) |
-| DSP | [PDF](docs/RTAL_ESQ_DSP_Architecture_EN_V1_0_0.pdf) | [DOCX](docs/RTAL_ESQ_DSP_Architecture_EN_V1_0_0.docx) |
+| User manual EN | [PDF](docs/RTAL_ESQ_Manual_EN_V1_0_0.pdf) | [Markdown](docs/User_Guide_EN.md) |
+| DSP EN | [PDF](docs/RTAL_ESQ_DSP_Architecture_EN_V1_0_0.pdf) | [Markdown](docs/DSP_Architecture_EN.md) |
+| User manual DE | [PDF](docs/RTAL_ESQ_Manual_DE_V1_0_0.pdf) | [Markdown](docs/User_Guide_DE.md) |
+| DSP DE | [PDF](docs/RTAL_ESQ_DSP_Architecture_DE_V1_0_0.pdf) | [Markdown](docs/DSP_Architecture_DE.md) |
 
-[MIDI XLSX](docs/midi/RTAL_ESQ_MIDI_V1_0_0.xlsx) · [MIDI PDF](docs/midi/RTAL_ESQ_MIDI_V1_0_0.pdf) · [Firmware](firmware/README.md) · [SD](sdcard_content/README.md) · [Schematic](schematic/README.md) · [Release notes](RELEASE_NOTES.md) · [Validation](docs/validation/README.md)
+[MIDI XLSX](docs/midi/RTAL_ESQ_MIDI_V1_0_0.xlsx) · [MIDI PDF](docs/midi/RTAL_ESQ_MIDI_V1_0_0.pdf) · [MIDI CSV](docs/midi/MIDI_IMPLEMENTATION_CHART.csv) · [Firmware](firmware/README.md) · [SD](sdcard_content/README.md) · [Hardware](schematic/README.md#english) · [Release Notes](RELEASE_NOTES.md) · [Validation](docs/validation/README.md)
 
-[Firmware ZIP](release_assets/RTAL_ESQ_V1_0_0_FINAL.zip) · [SD ZIP](release_assets/RTAL_ESQ_SD_CARD_V1_0_0.zip)
+## Contents
 
-
+- [01 | Overview and first steps](#01--overview-and-first-steps)
+- [02 | Platform, installation and updates](#02--platform-installation-and-updates)
+- [03 | Connections and safety](#03--connections-and-safety)
+- [04 | Navigation and sound design](#04--navigation-and-sound-design)
+- [05 | Modulation, waves and morphing](#05--modulation-waves-and-morphing)
+- [06 | Stereo effects and gain structure](#06--stereo-effects-and-gain-structure)
+- [07 | Arpeggiator, clock and performances](#07--arpeggiator-clock-and-performances)
+- [08 | Presets, libraries and backup](#08--presets-libraries-and-backup)
+- [09 | MIDI control and SysEx](#09--midi-control-and-sysex)
+- [10 | Troubleshooting and release operation](#10--troubleshooting-and-release-operation)
+- [11 | Development and validation](#11--development-and-validation)
 
 ## 01 | Overview and first steps
 
@@ -78,7 +118,7 @@ USB Mode = USB-OTG (TinyUSB). Set USB CDC On Boot, MSC On Boot and DFU On Boot t
 
 ### SD card
 
-Copy the RTAL_ESQ folder from sdcard_content to the card root; do not blindly overwrite existing files. Provide private ROM and ORIGINAL.RLB separately. The complete library must validate before it is published as a ready cache.
+Extract the [SD-card ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) and copy only `RTAL_ESQ/` to the card root; preserve existing files. Provide legally obtained ROM files separately; `ORIGINAL.RLB` is optional for the ORIGINAL library. See the [SD-card guide](sdcard_content/README.md). The complete library must validate before it is published as a ready cache.
 
 | Setting | Value |
 | --- | --- |
@@ -98,7 +138,7 @@ Connect BCLK, LRCK and DOUT, common ground and appropriate DAC power. This firmw
 
 ### Display and SD
 
-GPIO5 provides deterministic display reset. The code assumes an existing 10 kΩ pull-up to 3.3 V, 1 µF to ground and an optional 220 Ω link to the reset node. Do not modify the hardware without checking its revision. Schematics will be supplied separately by the project owner.
+GPIO5 provides deterministic display reset. The code assumes an existing 10 kΩ pull-up to 3.3 V, 1 µF to ground and an optional 220 Ω link to the reset node. Do not modify the hardware without checking its revision. See the [hardware documentation](schematic/README.md#english).
 
 ### Deterministic display reset
 
@@ -434,4 +474,4 @@ Original library, live PC and last recall; search index, favorites, UNIQUE and i
 Host regression compared 128 in-house sounds in both profiles sample-exactly (7,864,320 stereo frames per comparison and USB configuration), library records, MIDI matrix, A/B storage and USB mocks. Hardware tests prove only the scope actually executed. V1.0.0 adopts the tested code with new version identifiers and embedded startup artwork, without new DSP features.
 
 
-[LICENSE](LICENSE) · [Legal notices](firmware/legal/README.md)
+[LICENSE](LICENSE) · [Legal notices inside firmware ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip) (`legal/`)

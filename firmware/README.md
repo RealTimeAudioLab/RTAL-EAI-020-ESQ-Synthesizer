@@ -1,5 +1,9 @@
 # RTAL ESQ V1.0.0 FINAL — Firmware (source)
 
+[English](README.md) · [Deutsch](README_DE.md) · [ESQ](../README.md)
+
+The complete source, including `assets/`, `legal/`, `tests/`, `tools/` and `validation/`, is distributed in the firmware release ZIP below. Repository READMEs provide online guidance.
+
 The firmware is based on V0.9C FIX1 tested on hardware on 8 December 2026. V1.0.0 changes version identifiers and adds the selected splash artwork; DSP, storage and MIDI algorithms remain unchanged. RTAL confirmed the final startup-artwork build on hardware on 8 December 2026. FIX1 confirms USB name descriptors and CDC diagnostics; Windows naming, bidirectional USB MIDI, physical SysEx round-trip and a complete muted live audit are not yet independently demonstrated. No guarantee is made for arbitrary workloads.
 
 ## Release downloads — V1.0.0 FINAL
@@ -17,11 +21,31 @@ Download the official hardware-confirmed firmware source package and the corresp
 
 1. Download and extract the firmware ZIP. Open the included `.ino` file in Arduino IDE and follow the build settings below.
 2. Download and extract the SD-card ZIP. Copy the `RTAL_ESQ` folder to the root of your microSD card, preserving existing user data.
-3. Provide the required private ROM and original library files separately; these are not included in the public downloads.
+3. Provide legally obtained ROM files separately for ROM B; the private ORIGINAL library is optional and not included. See the [SD-card guide](../sdcard_content/README.md).
 
 The firmware ZIP contains source code, not a precompiled flash binary.
 
-## 02 | Platform, installation and updates
+## System architecture
+
+The real-time architecture separates audio processing from non-time-critical functions. Joakim Eriksson’s published engine forms the foundation; the RTAL work integrates and extends it for the ESP32-S3 platform.
+
+### Audio core 1
+
+The audio task processes MIDI/UI commands at block boundaries, renders voices, resamples, processes effects and converts output. 256 stereo frames at 44,100 Hz give 256 / 44,100 s = 5.80499 ms. Diagnostics use 5,804 µs as the budget. I2S DMA is separate; write_peak_us must not be added as another render peak.
+
+### Core 0
+
+GUI/MIDI tasks, touch, SD and library operations. Queues and snapshots transfer information across tasks. Audio owns synthesis state. PSRAM holds larger library and bank objects; there are no SD file operations in the sample path.
+
+### Signal flow
+
+MIDI/touch → block commands → voice allocation → three oscillators → DCA/modulation → resonant filter → output DCA/pan → stereo mix → resampling → parallel sends → master/headroom/clipping → I2S. Control data are adopted at defined points, not through uncontrolled GUI access to audio voices.
+
+### Protection
+
+Early RAM reservation, CRC-validated SD files, audio deadline detection, I2S and queue counters, and prioritised display bus use. Safety counters remain enabled in release mode. Detailed stage timers are optional.
+
+## Platform, installation and updates
 
 The firmware is an Arduino source project, not a precompiled flash binary. Use the configuration below, which reflects the tested target platform.
 
@@ -31,7 +55,7 @@ Install Arduino IDE 2.3.10 and ESP32 core 3.3.11. Use LVGL 8.4.0, Arduino_GFX 1.
 
 ### Startup artwork
 
-The embedded 480 × 272 RGB565 image reads “RealTimeAudioLab 2026 ESQ” without a firmware version number. It is drawn after LCD initialization, before the backlight is enabled, and stays visible until LVGL starts refreshing the normal UI. It requires 261,120 bytes of image data in flash, no additional full-screen SRAM/PSRAM buffer, no SD file and no artificial boot delay. The original artwork is in `assets/RTAL_ESQ_Startbild.png`. The exact flash usage and the physical display rendering must be verified with a target build.
+The embedded 480 × 272 RGB565 image reads “RealTimeAudioLab 2026 ESQ” without a firmware version number. It is drawn after LCD initialization, before the backlight is enabled, and stays visible until LVGL starts refreshing the normal UI. It requires 261,120 bytes of image data in flash, no additional full-screen SRAM/PSRAM buffer, no SD file and no artificial boot delay. The original artwork is in `assets/RTAL_ESQ_Startbild.png`. The startup-artwork build was confirmed on hardware on 8 December 2026; no separate flash-usage measurement was supplied.
 
 ### USB startup
 
@@ -39,7 +63,7 @@ USB Mode = USB-OTG (TinyUSB). Set USB CDC On Boot, MSC On Boot and DFU On Boot t
 
 ### SD card
 
-Copy the RTAL_ESQ folder from sdcard_content to the card root; do not blindly overwrite existing files. Provide private ROM and ORIGINAL.RLB separately. The complete library must validate before it is published as a ready cache.
+Extract the [SD-card ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) and copy only `RTAL_ESQ/` to the card root; preserve existing files. Provide legally obtained ROM files separately; `ORIGINAL.RLB` is optional for the ORIGINAL library. See the [SD-card guide](../sdcard_content/README.md). The complete library must validate before it is published as a ready cache.
 
 | Setting | Value |
 | --- | --- |
@@ -49,7 +73,7 @@ Copy the RTAL_ESQ folder from sdcard_content to the card root; do not blindly ov
 | Audio | 44,100 Hz, 256 frames, 32-bit stereo I2S |
 | USB | OTG; all automatic USB boot classes off |
 
-## 03 | Connections and safety
+## Connections and safety
 
 Pin assignments are taken from the firmware source, not a newly created schematic. Disconnect power before wiring. Observe 3.3 V logic levels; DIN MIDI requires appropriate receive and transmit circuitry.
 
@@ -74,47 +98,7 @@ USB is a device, not a host. USB MIDI and the diagnostic port share one USB conn
 | Touch SDA / SCL / INT / RES | 8 / 4 / 3 / 38 |
 | SD SCK / MISO / MOSI / CS | 12 / 13 / 11 / 10 |
 
-## 10 | Troubleshooting and release operation
-
-Release firmware boots with application serial output and detailed profiling disabled. Audio safety mechanisms remain active. CDC remains available for explicitly enabled diagnostics independent of MIDI.
-
-### Common problems
-
-No sound: check ROM mode, audio wiring, channel, MAIN/PANIC and level. FX NO RAM: retrieve boot memory diagnostics; do not bypass the safety floor. No library: check SD path, ROM B, SINGLE and file integrity. No USB MIDI: check OTG mode and disabled boot classes. Never overwrite private ROM files during a firmware update.
-
-### Enable diagnostics deliberately
-
-In the monitor use 115200 baud and LF or CR/LF: SERIAL ON, PROFILE STATUS, BOOT RAM STATUS, AUDIT STATUS. PROFILE DEVELOPMENT enables detailed timings; PROFILE RELEASE disables them. SERIAL OFF stops application output. Restart restores build defaults. Bootloader or external core messages are independent.
-
-### Stability check
-
-For a live audit: PROFILE RELEASE, AUDIT START, SERIAL OFF, play for 30–60 s, without restarting send SERIAL ON, AUDIT STOP, AUDIT STATUS. Error counters must continue working. Unmeasured detail values are zero in release mode, not actual DSP execution times.
-
-### Credits and license
-
-Special thanks and sincere appreciation go to Joakim Eriksson. His published work provides the central synthesis engine and made this development possible. His careful modelling of digital oscillators, modulation and filtering, and his decision to share the C source deserve explicit recognition. RTAL ESQ builds on that foundation with a new platform, interface and musical extensions. The port does not replace the original authorship. Source project: https://github.com/joakimeriksson/fm1-esq. License: GNU General Public License, version 3.0 (GPL-3.0-only). The full unmodified license and retained provenance and legal notices are included. Historical identifiers in those notices, the source URL and technical paths are not release branding. Third-party ROM and private program data are not included in the public distribution.
-
-## 01 | System architecture
-
-The real-time architecture separates audio processing from non-time-critical functions. Joakim Eriksson’s published engine forms the foundation; the RTAL work integrates and extends it for the ESP32-S3 platform.
-
-### Audio core 1
-
-The audio task processes MIDI/UI commands at block boundaries, renders voices, resamples, processes effects and converts output. 256 stereo frames at 44,100 Hz give 256 / 44,100 s = 5.80499 ms. Diagnostics use 5,804 µs as the budget. I2S DMA is separate; write_peak_us must not be added as another render peak.
-
-### Core 0
-
-GUI/MIDI tasks, touch, SD and library operations. Queues and snapshots transfer information across tasks. Audio owns synthesis state. PSRAM holds larger library and bank objects; there are no SD file operations in the sample path.
-
-### Signal flow
-
-MIDI/touch → block commands → voice allocation → three oscillators → DCA/modulation → resonant filter → output DCA/pan → stereo mix → resampling → parallel sends → master/headroom/clipping → I2S. Control data are adopted at defined points, not through uncontrolled GUI access to audio voices.
-
-### Protection
-
-Early RAM reservation, CRC-validated SD files, audio deadline detection, I2S and queue counters, and prioritised display bus use. Safety counters remain enabled in release mode. Detailed stage timers are optional.
-
-## 05 | Memory, persistence and library
+## Memory, persistence and library
 
 The release architecture prioritises deterministic audio resources. Large data objects move to PSRAM deliberately, rather than the fast FX buffers.
 
@@ -133,6 +117,26 @@ Private RLB: 32-B header, 40-B directory per bank, 112-B records; measured file 
 ### Index and storage
 
 Incremental GUI-core index build, sorting and filtering in PSRAM. A/B generation, CRC and readback for USER, performance and favorites. Native SysEx dumps contain only 102-B base programs; FXE and morphing belong in SD backups. NVS stores global settings and last stable selection.
+
+## Troubleshooting and release operation
+
+Release firmware boots with application serial output and detailed profiling disabled. Audio safety mechanisms remain active. CDC remains available for explicitly enabled diagnostics independent of MIDI.
+
+### Common problems
+
+No sound: check ROM mode, audio wiring, channel, MAIN/PANIC and level. FX NO RAM: retrieve boot memory diagnostics; do not bypass the safety floor. No library: check SD path, ROM B, SINGLE and file integrity. No USB MIDI: check OTG mode and disabled boot classes. Never overwrite private ROM files during a firmware update.
+
+### Enable diagnostics deliberately
+
+In the monitor use 115200 baud and LF or CR/LF: SERIAL ON, PROFILE STATUS, BOOT RAM STATUS, AUDIT STATUS. PROFILE DEVELOPMENT enables detailed timings; PROFILE RELEASE disables them. SERIAL OFF stops application output. Restart restores build defaults. Bootloader or external core messages are independent.
+
+### Stability check
+
+For a live audit: PROFILE RELEASE, AUDIT START, SERIAL OFF, play for 30–60 s, without restarting send SERIAL ON, AUDIT STOP, AUDIT STATUS. Error counters must continue working. Unmeasured detail values are zero in release mode, not actual DSP execution times.
+
+### Credits and license
+
+Special thanks and sincere appreciation go to Joakim Eriksson. His published work provides the central synthesis engine and made this development possible. His careful modelling of digital oscillators, modulation and filtering, and his decision to share the C source deserve explicit recognition. RTAL ESQ builds on that foundation with a new platform, interface and musical extensions. The port does not replace the original authorship. Source project: https://github.com/joakimeriksson/fm1-esq. License: GNU General Public License, version 3.0 (GPL-3.0-only). The full unmodified license and retained provenance and legal notices are included. Historical identifiers in those notices, the source URL and technical paths are not release branding. Third-party ROM and private program data are not included in the public distribution.
 
 ## Build
 
