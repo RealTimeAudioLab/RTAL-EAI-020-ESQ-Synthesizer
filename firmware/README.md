@@ -2,6 +2,25 @@
 
 The firmware is based on V0.9C FIX1 tested on hardware on 8 December 2026. V1.0.0 changes version identifiers and adds the selected splash artwork; DSP, storage and MIDI algorithms remain unchanged. RTAL confirmed the final startup-artwork build on hardware on 8 December 2026. FIX1 confirms USB name descriptors and CDC diagnostics; Windows naming, bidirectional USB MIDI, physical SysEx round-trip and a complete muted live audit are not yet independently demonstrated. No guarantee is made for arbitrary workloads.
 
+## Release downloads — V1.0.0 FINAL
+
+Download the official hardware-confirmed firmware source package and the corresponding SD-card content directly from GitHub Releases:
+
+| Download | Description |
+| --- | --- |
+| [**RTAL_ESQ_V1_0_0_FINAL.zip**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip) | Complete Arduino firmware source package with integrated ESQ startup artwork. |
+| [**RTAL_ESQ_SD_CARD_V1_0_0.zip**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) | SD-card directory structure, ESQ sound library and installation instructions. |
+
+[**View the official V1.0.0 release and release notes**](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/tag/V1.0.0)
+
+### Quick installation
+
+1. Download and extract the firmware ZIP. Open the included `.ino` file in Arduino IDE and follow the build settings below.
+2. Download and extract the SD-card ZIP. Copy the `RTAL_ESQ` folder to the root of your microSD card, preserving existing user data.
+3. Provide the required private ROM and original library files separately; these are not included in the public downloads.
+
+The firmware ZIP contains source code, not a precompiled flash binary.
+
 ## 02 | Platform, installation and updates
 
 The firmware is an Arduino source project, not a precompiled flash binary. Use the configuration below, which reflects the tested target platform.
