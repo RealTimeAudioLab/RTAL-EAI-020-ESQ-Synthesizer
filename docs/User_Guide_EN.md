@@ -53,7 +53,7 @@ USB Mode = USB-OTG (TinyUSB). Set USB CDC On Boot, MSC On Boot and DFU On Boot t
 
 ### SD card
 
-Copy the RTAL_ESQ folder from sdcard_content to the card root; do not blindly overwrite existing files. Provide private ROM and ORIGINAL.RLB separately. The complete library must validate before it is published as a ready cache.
+Extract the [SD-card ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) and copy only `RTAL_ESQ/` to the card root; preserve existing files. Provide legally obtained ROM files separately; `ORIGINAL.RLB` is optional for the ORIGINAL library. See the [SD-card guide](../sdcard_content/README.md). The complete library must validate before it is published as a ready cache.
 
 | Setting | Value |
 | --- | --- |
@@ -73,7 +73,7 @@ Connect BCLK, LRCK and DOUT, common ground and appropriate DAC power. This firmw
 
 ### Display and SD
 
-GPIO5 provides deterministic display reset. The code assumes an existing 10 kΩ pull-up to 3.3 V, 1 µF to ground and an optional 220 Ω link to the reset node. Do not modify the hardware without checking its revision. Schematics will be supplied separately by the project owner.
+GPIO5 provides deterministic display reset. The code assumes an existing 10 kΩ pull-up to 3.3 V, 1 µF to ground and an optional 220 Ω link to the reset node. Do not modify the hardware without checking its revision. See the [hardware documentation](../schematic/README.md#english).
 
 ### Deterministic display reset
 

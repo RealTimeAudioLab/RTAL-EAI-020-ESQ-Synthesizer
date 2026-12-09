@@ -4,7 +4,7 @@ Benchmark hardware reference: V0.9C FIX1, 2026-12-08. V1.0.0 FINAL with startup 
 
 ## Source and packaging
 
-- Previous V1.0.0 source and the selected splash build differ in Board.cpp and the new RGB565 header; source hashes for both are retained in `firmware/validation/`. The synthesis, MIDI and storage files are identical.
+- Previous V1.0.0 source and the selected splash build differ in Board.cpp and the new RGB565 header; source hashes for both are retained in `validation/` inside the [firmware release ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_V1_0_0_FINAL.zip). The synthesis, MIDI and storage files are identical.
 - The supplied splash host regression log contains 45 PASS lines. Tests requiring private assets were not run in that pass. Earlier final focused tests and reference host logs are retained, not new hardware measurements.
 - 34 supplied images are included; 01–32 illustrate pre-final UI, 33 is approved startup artwork, 34 is a visualization.
 - MIDI reference and SD content are carried forward because the MIDI/storage source did not change.

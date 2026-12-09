@@ -53,7 +53,7 @@ USB Mode = USB-OTG (TinyUSB). USB CDC On Boot, MSC On Boot und DFU On Boot jewei
 
 ### SD-Karte
 
-Den Ordner RTAL_ESQ aus sdcard_content in die Kartenwurzel kopieren, vorhandene Dateien nicht blind überschreiben. Private ROM-Dateien und ORIGINAL.RLB separat bereitstellen. Eine Bibliotheksdatei muss vollständig validierbar sein; eine unvollständige Kopie wird nicht als fertiger Cache veröffentlicht.
+Das [SD-Karten-ZIP](https://github.com/RealTimeAudioLab/RTAL-EAI-020-ESQ-Synthesizer/releases/download/V1.0.0/RTAL_ESQ_SD_CARD_V1_0_0.zip) entpacken und nur `RTAL_ESQ/` in die Kartenwurzel kopieren; bestehende Dateien erhalten. Rechtmäßig vorhandene ROM-Dateien separat bereitstellen; `ORIGINAL.RLB` ist optional für die ORIGINAL-Bibliothek. Siehe [SD-Karten-Anleitung](../sdcard_content/README_DE.md). Eine Bibliotheksdatei muss vollständig validierbar sein; eine unvollständige Kopie wird nicht als fertiger Cache veröffentlicht.
 
 | Einstellung | Wert |
 | --- | --- |
@@ -73,7 +73,7 @@ BCLK, LRCK und DOUT verbinden; gemeinsame Masse und geeignete Versorgung des DAC
 
 ### Display und SD
 
-GPIO5 dient der deterministischen Display-Reset-Sequenz. Der Code setzt einen vorhandenen 10-kΩ-Pull-up nach 3,3 V, 1 µF nach GND und eine optionale 220-Ω-Verbindung zum Resetknoten voraus. Nicht ohne Prüfung der Board-Revision nachrüsten. Schaltpläne werden separat vom Projektinhaber bereitgestellt.
+GPIO5 dient der deterministischen Display-Reset-Sequenz. Der Code setzt einen vorhandenen 10-kΩ-Pull-up nach 3,3 V, 1 µF nach GND und eine optionale 220-Ω-Verbindung zum Resetknoten voraus. Nicht ohne Prüfung der Board-Revision nachrüsten. Siehe [Hardware-Dokumentation](../schematic/README.md#deutsch).
 
 ### Definierter Display-Reset
 
